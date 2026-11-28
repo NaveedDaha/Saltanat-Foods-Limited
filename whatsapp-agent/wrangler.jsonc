@@ -1,0 +1,44 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "saltanat-whatsapp",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-28",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  "ai": {
+    "binding": "AI"
+  },
+  "secrets": {
+    "required": [
+      "WHATSAPP_TOKEN",
+      "WHATSAPP_VERIFY_TOKEN",
+      "WHATSAPP_APP_SECRET",
+      "WHATSAPP_PHONE_NUMBER_ID"
+    ]
+  },
+  "vars": {
+    "AI_MODEL": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "GRAPH_VERSION": "v23.0",
+    "ALLOWED_ORIGINS": "https://saltanatfoods.com,https://www.saltanatfoods.com,http://127.0.0.1:8765,http://localhost:8765",
+    "ALLOW_UNSIGNED": ""
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "CHAT_SESSION",
+        "class_name": "ChatSession"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["ChatSession"]
+    }
+  ]
+}

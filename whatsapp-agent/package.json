@@ -1,0 +1,15 @@
+{
+  "name": "saltanat-whatsapp",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "types": "wrangler types",
+    "check": "wrangler deploy --dry-run",
+    "test": "node --test ../js/clerk.test.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "wrangler": "^4.54.0"
+  }
+}

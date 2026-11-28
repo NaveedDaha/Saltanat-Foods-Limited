@@ -1,0 +1,7 @@
+node_modules/
+whatsapp-agent/node_modules/
+whatsapp-agent/.wrangler/
+whatsapp-agent/.dev.vars
+whatsapp-agent/worker-configuration.d.ts
+Screenshot*.png
+WhatsApp Image*
